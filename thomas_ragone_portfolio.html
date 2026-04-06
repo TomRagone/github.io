@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thomas Ragone · PhD Economics · FIU</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:#1a1a2e;background:#f8f7f4}
+nav{position:sticky;top:0;background:rgba(248,247,244,0.95);backdrop-filter:blur(8px);border-bottom:1px solid #e0ddd6;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;z-index:100}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#1a1a2e}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-size:0.8rem;font-weight:500;color:#666;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:#1a1a2e}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:86vh;align-items:center;padding:4rem 3rem 3rem;gap:3rem;position:relative}
+.hero::after{content:'';position:absolute;right:0;top:0;width:50%;height:100%;background:#1a1a2e;z-index:0}
+.hero-text{position:relative;z-index:1}
+.hero-tag{font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:#8a7e6e;margin-bottom:1.2rem;font-weight:500}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5vw,3.8rem);font-weight:700;line-height:1.1;color:#1a1a2e;margin-bottom:1rem}
+.hero-desc{font-size:0.97rem;color:#6b6157;font-weight:300;line-height:1.75;max-width:400px;margin-bottom:1.8rem}
+.btn-row{display:flex;gap:0.8rem;flex-wrap:wrap}
+.btn{padding:0.72rem 1.5rem;font-size:0.8rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center}
+.btn-dark{background:#1a1a2e;color:#f8f7f4}
+.btn-dark:hover{background:#2d2d4e}
+.btn-outline{background:transparent;color:#1a1a2e;border:1px solid #1a1a2e}
+.btn-outline:hover{background:#f0ece4}
+.hero-visual{position:relative;z-index:1;display:flex;flex-direction:column;gap:1rem}
+.hcard{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.11);padding:1.4rem;color:#f8f7f4}
+.hcard-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;line-height:1}
+.hcard-lbl{font-size:0.72rem;color:rgba(248,247,244,0.48);margin-top:0.28rem;letter-spacing:0.1em;text-transform:uppercase}
+.hrow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+section{padding:4.5rem 3rem}
+.sec-lbl{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:#8a7e6e;font-weight:500;margin-bottom:0.7rem}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;color:#1a1a2e;margin-bottom:2.2rem;line-height:1.2}
+.about{background:#fff;display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;align-items:start}
+.about-body{font-size:0.95rem;line-height:1.85;color:#555;font-weight:300}
+.about-body p{margin-bottom:0.9rem}
+.callout{background:#f5f0e8;border-left:3px solid #c9a96e;padding:0.9rem 1.1rem;margin-top:1rem;font-size:0.86rem;color:#5a4e3e;line-height:1.7}
+.hi-list{display:flex;flex-direction:column;gap:1.3rem}
+.hi{border-left:3px solid #1a1a2e;padding-left:1.1rem}
+.hi-title{font-size:0.88rem;font-weight:500;color:#1a1a2e}
+.hi-sub{font-size:0.79rem;color:#999;margin-top:0.2rem;line-height:1.5}
+.exp-sec{background:#f8f7f4}
+.exp-list{display:flex;flex-direction:column;gap:1rem}
+.exp-card{background:#fff;border:1px solid #e8e4de;padding:1.5rem 1.8rem}
+.exp-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.exp-role{font-size:0.97rem;font-weight:500;color:#1a1a2e}
+.exp-org{font-size:0.82rem;color:#8a7e6e;margin-top:0.1rem}
+.exp-date{font-size:0.75rem;color:#bbb;letter-spacing:0.04em;white-space:nowrap}
+.exp-bullets{margin-top:0.8rem;display:flex;flex-direction:column;gap:0.35rem}
+.exp-b{font-size:0.84rem;color:#666;line-height:1.65;font-weight:300;padding-left:1rem;position:relative}
+.exp-b::before{content:'–';position:absolute;left:0;color:#c9a96e}
+.research{background:#fff}
+.r-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.4rem}
+.r-card{background:#f8f7f4;border:1px solid #e8e4de;padding:1.8rem;display:flex;flex-direction:column;gap:0.75rem;transition:transform 0.2s,box-shadow 0.2s}
+.r-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(26,26,46,0.07)}
+.r-top{display:flex;align-items:center;justify-content:space-between}
+.r-tag{font-size:0.67rem;letter-spacing:0.13em;text-transform:uppercase;padding:0.2rem 0.5rem;font-weight:500}
+.r-tag.thesis{background:#e6f4ea;color:#2e7d4f}
+.r-tag.wip{background:#fff4e0;color:#a06000}
+.r-dot{width:7px;height:7px;border-radius:50%}
+.r-dot.done{background:#2e7d4f}
+.r-dot.wip{background:#e6a817}
+.r-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#1a1a2e;line-height:1.35}
+.r-desc{font-size:0.84rem;color:#666;line-height:1.75;font-weight:300;flex:1}
+.r-pills{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.2rem}
+.pill{font-size:0.68rem;background:#e8e4de;color:#6b5f50;padding:0.16rem 0.48rem}
+.skills-sec{background:#1a1a2e}
+.skills-sec .sec-lbl{color:rgba(248,247,244,0.38)}
+.skills-sec .sec-title{color:#f8f7f4}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.4rem}
+.sk-group{border-top:1px solid rgba(255,255,255,0.1);padding-top:1.3rem}
+.sk-group-title{font-size:0.73rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(248,247,244,0.38);font-weight:500;margin-bottom:0.9rem}
+.sk-list{display:flex;flex-direction:column;gap:0.5rem}
+.sk-item{display:flex;align-items:center;gap:0.7rem}
+.sk-dot{width:4px;height:4px;border-radius:50%;background:#c9a96e;flex-shrink:0}
+.sk-name{font-size:0.88rem;color:rgba(248,247,244,0.76);font-weight:300}
+.sk-name.future{color:rgba(248,247,244,0.36);font-style:italic}
+.sk-note{font-size:0.75rem;color:rgba(248,247,244,0.28);margin-top:1.8rem;font-style:italic}
+.contact-sec{background:#f8f7f4}
+.c-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.c-desc{font-size:0.95rem;color:#666;line-height:1.8;font-weight:300;margin-bottom:1.8rem}
+.c-info{display:flex;flex-direction:column;gap:0.85rem}
+.c-row{display:flex;gap:1rem;align-items:baseline}
+.c-key{font-size:0.72rem;letter-spacing:0.11em;text-transform:uppercase;color:#bbb;font-weight:500;width:78px;flex-shrink:0}
+.c-val{font-size:0.88rem;color:#1a1a2e}
+.c-form{display:flex;flex-direction:column;gap:0.9rem}
+.fg{display:flex;flex-direction:column;gap:0.35rem}
+.flbl{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:#bbb;font-weight:500}
+.finput{border:1px solid #ddd;padding:0.68rem 0.88rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:#1a1a2e;background:#fff;outline:none;transition:border-color 0.2s;border-radius:0;width:100%}
+.finput:focus{border-color:#1a1a2e}
+textarea.finput{resize:vertical;min-height:95px}
+.fbtn{background:#1a1a2e;color:#f8f7f4;border:none;padding:0.82rem 1.8rem;font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;align-self:flex-start;transition:background 0.2s}
+.fbtn:hover{background:#2d2d4e}
+footer{background:#1a1a2e;padding:1.8rem 3rem;display:flex;justify-content:space-between;align-items:center}
+.ft-name{font-family:'Playfair Display',serif;font-size:0.9rem;color:rgba(248,247,244,0.5)}
+.ft-copy{font-size:0.74rem;color:rgba(248,247,244,0.25);letter-spacing:0.06em}
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{gap:1rem}
+  .hero{grid-template-columns:1fr;min-height:auto;padding:3rem 1.5rem}
+  .hero::after{display:none}
+  .hero-name{color:#1a1a2e}
+  .hcard{background:#1a1a2e;border-color:rgba(255,255,255,0.15)}
+  section{padding:3rem 1.5rem}
+  .about{grid-template-columns:1fr}
+  .c-layout{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:0.5rem;text-align:center;padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">T. Ragone</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#exp">Experience</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <p class="hero-tag">PhD Candidate · Economics · Florida International University</p>
+    <h1 class="hero-name">Thomas<br>Ragone</h1>
+    <p class="hero-desc">Econometrician trained in causal inference and forecasting, building toward research at the intersection of AI, technology markets, and economic policy.</p>
+    <div class="btn-row">
+      <a class="btn btn-dark" href="#contact">Get in touch →</a>
+      <a class="btn btn-outline" href="#research">View research</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hcard">
+      <div class="hcard-num">FIU PhD</div>
+      <div class="hcard-lbl">Economics · Expected May 2029 · Miami, FL</div>
+    </div>
+    <div class="hrow">
+      <div class="hcard">
+        <div class="hcard-num">3,212</div>
+        <div class="hcard-lbl">Counties in current study</div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-num">3.90</div>
+        <div class="hcard-lbl">GPA · Last 60 credit hours</div>
+      </div>
+    </div>
+    <div class="hcard">
+      <div class="hcard-num">Div. I Athlete</div>
+      <div class="hcard-lbl">NCAA Cross Country & Track · 5 Years</div>
+    </div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div>
+    <p class="sec-lbl">About</p>
+    <h2 class="sec-title">Economist in Training</h2>
+    <div class="about-body">
+      <p>I am a PhD student in Economics at Florida International University, where I apply rigorous causal inference and time-series methods to questions in energy policy and macroeconomic forecasting.</p>
+      <p>My background spans econometrics, financial analysis, and policy research — developed through a Master's in Economic Forecasting at UAlbany, industry roles at Goldman Sachs and Trustco Bank, and five years competing as a Division I NCAA athlete.</p>
+      <div class="callout">My long-term research goal is the economics of artificial intelligence — studying how AI reshapes labor markets, industrial structure, and policy design. I am actively building toward this through my PhD and am open to collaboration with researchers working in tech economics.</div>
+    </div>
+  </div>
+  <div class="hi-list">
+    <div class="hi"><div class="hi-title">Florida International University</div><div class="hi-sub">PhD in Economics · In Progress · Expected May 2029 · Miami, FL</div></div>
+    <div class="hi"><div class="hi-title">University at Albany, SUNY</div><div class="hi-sub">M.A. in Economic Forecasting · Dec 2025 · Advisor: Dr. Kajal Lahiri<br>Time Series · ML for Economics · Forecasting in the Public Sector</div></div>
+    <div class="hi"><div class="hi-title">Siena College</div><div class="hi-sub">B.S. in Economics · May 2024 · GPA 3.90 (last 60 hrs) · Loudonville, NY<br>Econometrics · Finance · Macro & Microeconomics</div></div>
+    <div class="hi"><div class="hi-title">Bloomberg Market Concepts (BMC)</div><div class="hi-sub">Certified · Feb 2023</div></div>
+    <div class="hi"><div class="hi-title">NCAA Division I Athlete</div><div class="hi-sub">Cross Country & Track · Siena College & UAlbany · 2020–2025</div></div>
+  </div>
+</section>
+
+<section class="exp-sec" id="exp">
+  <p class="sec-lbl">Experience</p>
+  <h2 class="sec-title">Work & Research Roles</h2>
+  <div class="exp-list">
+    <div class="exp-card">
+      <div class="exp-head">
+        <div><div class="exp-role">Trust Administrator</div><div class="exp-org">Trustco Bank</div></div>
+        <div class="exp-date">Aug – Dec 2025 · Colonie, NY</div>
+      </div>
+      <div class="exp-bullets">
+        <div class="exp-b">Administered trust accounts in compliance with governing documents; coordinated distributions with trustees, beneficiaries, and legal counsel.</div>
+        <div class="exp-b">Prepared trust documentation and confidential reports supporting compliance and audit processes.</div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-head">
+        <div><div class="exp-role">Operations Analyst</div><div class="exp-org">AYCO Goldman Sachs</div></div>
+        <div class="exp-date">May – Aug 2025 · Albany, NY</div>
+      </div>
+      <div class="exp-bullets">
+        <div class="exp-b">Opened and reviewed new client accounts, ensuring regulatory compliance and resolving documentation discrepancies.</div>
+        <div class="exp-b">Collaborated cross-functionally to uphold data integrity and client service standards.</div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-head">
+        <div><div class="exp-role">Research Fellow</div><div class="exp-org">AmeriCorps</div></div>
+        <div class="exp-date">May – Aug 2023 · Albany, NY</div>
+      </div>
+      <div class="exp-bullets">
+        <div class="exp-b">Conducted macroeconomic research and policy analysis using government databases; produced data visualizations to support policymaking.</div>
+        <div class="exp-b">Built ARIMA and GARCH time-series models to analyze inflation, interest rates, and labor market trends.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="research" id="research">
+  <p class="sec-lbl">Research</p>
+  <h2 class="sec-title">Papers & Projects</h2>
+  <div class="r-grid">
+    <div class="r-card">
+      <div class="r-top"><span class="r-tag wip">Work in Progress</span><div class="r-dot wip"></div></div>
+      <div class="r-name">Assessing the Ten-Point Tax Incentive in Energy Communities</div>
+      <p class="r-desc">Estimates the causal effect of the IRA's 10 percentage-point bonus credit on planned clean energy investment in federally designated Energy Communities. Uses a staggered, non-absorbing difference-in-differences design across 3,212 U.S. counties (2021–2025), with outcome variables from EIA Form 860 and treatment defined by four IRS notice cohorts.</p>
+      <div class="r-pills"><span class="pill">Staggered DiD</span><span class="pill">Energy Policy</span><span class="pill">IRA · IRS Notices</span><span class="pill">EIA-860</span><span class="pill">FIU</span></div>
+    </div>
+    <div class="r-card">
+      <div class="r-top"><span class="r-tag thesis">Master's Thesis · May 2025</span><div class="r-dot done"></div></div>
+      <div class="r-name">Forecasting Efficiency and the Nordhaus Test: Revision Dynamics in Professional Macro Forecasts</div>
+      <p class="r-desc">Tests forecast efficiency for 161 Blue-Chip panelists (1986–2019) across 24 fixed-event horizons using Newey–West-adjusted Nordhaus martingale-difference regressions. Finds ~29% of forecasters exhibit statistically significant inefficiency — systematic underreaction concentrated among large institutions (Goldman Sachs, Morgan Stanley, BMO).</p>
+      <div class="r-pills"><span class="pill">Nordhaus Test</span><span class="pill">Blue-Chip BCEI</span><span class="pill">GDP Forecasting</span><span class="pill">Newey–West</span><span class="pill">Advisor: Dr. Kajal Lahiri</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="skills-sec" id="skills">
+  <p class="sec-lbl">Expertise</p>
+  <h2 class="sec-title">Skills & Methods</h2>
+  <div class="sk-grid">
+    <div class="sk-group">
+      <div class="sk-group-title">Econometrics</div>
+      <div class="sk-list">
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name">Staggered Diff-in-Differences</span></div>
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name">Callaway & Sant'Anna</span></div>
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name">Panel Data Methods</span></div>
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name">Regression Analysis</span></div>
+      </div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-group-title">Forecasting</div>
+      <div class="sk-list">
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name">Nordhaus Efficiency Tests</span></div>
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name">ARIMA / GARCH Models</span></div>
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name">Newey–West Correction</span></div>
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name">Real-Time Data Vintages</span></div>
+      </div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-group-title">Tools & Programming</div>
+      <div class="sk-list">
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name">Python · R · Stata · SQL</span></div>
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name">Excel (Advanced)</span></div>
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name">Tableau · Power BI</span></div>
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name">Bloomberg Terminal</span></div>
+      </div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-group-title">Research Direction ↗</div>
+      <div class="sk-list">
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name future">AI & Tech Economics</span></div>
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name future">Digital Market Design</span></div>
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name future">AI Labor Economics</span></div>
+        <div class="sk-item"><div class="sk-dot"></div><span class="sk-name future">Technology Policy</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="sk-note">Italicized items reflect active research interests I am building toward during my PhD — not current expertise.</p>
+</section>
+
+<section class="contact-sec" id="contact">
+  <p class="sec-lbl">Contact</p>
+  <h2 class="sec-title">Get in Touch</h2>
+  <div class="c-layout">
+    <div>
+      <p class="c-desc">Open to academic collaboration, conversations about AI and tech economics, and research opportunities. Always happy to connect.</p>
+      <div class="c-info">
+        <div class="c-row"><span class="c-key">Email</span><span class="c-val"><a href="mailto:tragone@albany.edu" style="color:#1a1a2e">tragone@albany.edu</a></span></div>
+        <div class="c-row"><span class="c-key">Phone</span><span class="c-val"><a href="tel:5188366816" style="color:#1a1a2e">518-836-6816</a></span></div>
+        <div class="c-row"><span class="c-key">Location</span><span class="c-val">Miami, FL</span></div>
+        <div class="c-row"><span class="c-key">LinkedIn</span><span class="c-val"><a href="https://linkedin.com/in/thomasragone" target="_blank" style="color:#1a1a2e">linkedin.com/in/thomasragone</a></span></div>
+        <div class="c-row"><span class="c-key">GitHub</span><span class="c-val"><a href="https://github.com/TomRagone" target="_blank" style="color:#1a1a2e">github.com/TomRagone</a></span></div>
+        <div class="c-row"><span class="c-key">ORCID</span><span class="c-val"><a href="https://orcid.org/0009-0002-4271-1348" target="_blank" style="color:#1a1a2e">0009-0002-4271-1348</a></span></div>
+      </div>
+    </div>
+    <div class="c-form">
+      <div class="fg"><label class="flbl">Name</label><input class="finput" type="text" placeholder="Your full name"></div>
+      <div class="fg"><label class="flbl">Email</label><input class="finput" type="email" placeholder="your@email.com"></div>
+      <div class="fg"><label class="flbl">Message</label><textarea class="finput" placeholder="Your message..."></textarea></div>
+      <button class="fbtn">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-name">Thomas Ragone · PhD Economics · FIU</div>
+  <div class="ft-copy">© 2026</div>
+</footer>
+
+</body>
+</html>
